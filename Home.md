@@ -12,3 +12,7 @@ Week 6 (10.05-14.05): Aligner
 Week 7 (17.05-21.05): Prepare for presentation, reports, last checks
 Week 8 (24.05-28.05): Presentation
 ***
+
+WEEK 1:
+* start with trimming untrimmed RNA
+* reads quality control for un/trimmed RNA + trimmed DNA
