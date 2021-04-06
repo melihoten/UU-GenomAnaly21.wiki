@@ -9,7 +9,7 @@ This repo and plan is made for paper 4: Metabolic Roles of Uncultivated Bacterio
 * **Aim of the study:** to assemble genomes of bacteria found in different regions of the Gulf of Mexico dead zone and uses metatranscriptomic data to assess their metabolic activity
 
 
-* **Analyses that will be used during the project: **
+* **Analyses that will be used during the project:**
 * Data preprocessing (Trimmomatic and FastQC)
 * DNA assembly (Megahit)
 * DNA assembly evaluation (Quast)
@@ -25,7 +25,7 @@ This repo and plan is made for paper 4: Metabolic Roles of Uncultivated Bacterio
 ***
 
 
-*** Project Plan:**
+* **Project Plan:**
 * Week 1 (05.04-09.04): Reads Preprocessing (trimming + quality check) + DNA assembly
 * Week 2 (12.04-16.04): DNA assembly + Assembly evaluation
 * Week 3 (19.04-23.04): Binning + Binning evaluation
