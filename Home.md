@@ -1,3 +1,5 @@
+
+***
 Welcome to the UU-GenomAnaly21 wiki!
 
 Project Plan:
@@ -9,3 +11,4 @@ Week 5 (03.05-07.05): Phylogenetic placement
 Week 6 (10.05-14.05): Aligner
 Week 7 (17.05-21.05): Prepare for presentation, reports, last checks
 Week 8 (24.05-28.05): Presentation
+***
