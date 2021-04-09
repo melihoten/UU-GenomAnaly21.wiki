@@ -38,4 +38,4 @@ This repo and plan is made for paper 4: Metabolic Roles of Uncultivated Bacterio
 
 **WEEK 1:**
 * start with trimming untrimmed RNA **(done)**
-* reads quality control for un/trimmed RNA + trimmed DNA
+* reads quality control for un/trimmed RNA + trimmed DNA **(done)**
