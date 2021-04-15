@@ -45,3 +45,4 @@ This repo and plan is made for paper 4: Metabolic Roles of Uncultivated Bacterio
 **WEEK 2:**
 * start with metagenome assembly with metaquast **(done)**
 * do binning (metabat)
+* re-assembly the pairs together. then continue with evaluation and binning together. then compare those 2 results.
