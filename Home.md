@@ -15,8 +15,8 @@ This repo and plan is made for paper 4: Metabolic Roles of Uncultivated Bacterio
 * DNA assembly evaluation (Quast)
 * Binning (Metabat)
 * Binning evaluation (CheckM)
-* Aligner/Mapping (BWA + Samtools)
 * Functional Annotation (Prokka)
+* Aligner/Mapping (BWA + Samtools)
 * Phylogenetic Placement (PhyloPhlan)
 * Analysis of activity (Htseq)
 
