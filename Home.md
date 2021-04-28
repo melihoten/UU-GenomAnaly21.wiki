@@ -53,4 +53,8 @@ This repo and plan is made for paper 4: Metabolic Roles of Uncultivated Bacterio
 * start with binning evaluations **(done)**
 * decide if to continue with joined or separate files before prokka. **(done)**
 * bin evaluation with checkM **(done)**
-* functional annotation with prokka **(run)**
+* functional annotation with prokka **(done)**
+
+***
+**WEEK 4:**
+* Aligning of 17 bins with BWA
