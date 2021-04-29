@@ -57,4 +57,5 @@ This repo and plan is made for paper 4: Metabolic Roles of Uncultivated Bacterio
 
 ***
 **WEEK 4:**
-* Aligning of 17 bins with BWA **(run)**
+* Aligning of 17 bins with BWA **(done)**
+* Phylogenetic placement with PhyloPhlan **(start)**
