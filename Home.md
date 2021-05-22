@@ -60,3 +60,18 @@ This repo and plan is made for paper 4: Metabolic Roles of Uncultivated Bacterio
 * Aligning of 17 bins with BWA **(done)**
 * Phylogenetic placement with PhyloPhlan **(run)**
 * Reads count by Htseq **(done)**
+
+***
+**WEEK 5:**
+* controls of analysis **(done)**
+* one assembly evaluation corrected **(done)**
+***
+**WEEK 6:**
+* questions are answered and report is completed **(done)**
+
+***
+**WEEK 7:**
+* extra analyses are completed **(done)**
+* protein counts for each bin calculated **(done)**
+* pathway analysis for 5 bins made 
+* presentation prepared 
