@@ -112,4 +112,32 @@
 ***
 # **3-DNA assembly evaluation (MetaQuast)**
 
+SRR4342129 (1st DNA read)
+
+![Resim15](https://user-images.githubusercontent.com/61825783/119318941-28b64d00-bc7a-11eb-97ff-8b4afede87cf.png)
+
+![Resim16](https://user-images.githubusercontent.com/61825783/119318974-323fb500-bc7a-11eb-902d-11b9c36cd2d4.png)
+
+
+***
+
+SRR4342133 (2nd DNA read)
+
+![Resim17](https://user-images.githubusercontent.com/61825783/119318995-38359600-bc7a-11eb-87a6-995fb5a0e3dc.png)
+
+![Resim18](https://user-images.githubusercontent.com/61825783/119319019-3e2b7700-bc7a-11eb-90a7-18d013c33e0a.png)
+
+
+***
+
+Joined assembly evaluation
+
+![Resim14](https://user-images.githubusercontent.com/61825783/119319045-4388c180-bc7a-11eb-80bb-ce7132911cd5.png)
+
+![Screenshot_1](https://user-images.githubusercontent.com/61825783/119319067-4a173900-bc7a-11eb-9428-836286200135.png)
+
+***
+
+***
+
 ## **Manual Questions**
