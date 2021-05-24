@@ -140,9 +140,11 @@ Also, I should mention that I made 3 DNA assemblies at this step; which one for 
 
 ## **Manual Questions**
 * **What information can you get from the plots and reports given by the assembler (if you get any)?**
+
 I needed to make the assembly evaluation to answer this question. So, the answer can be found in the next section.
 
 * **What intermediate steps generate informative output about the assembly?**
+
 I needed to make the assembly evaluation to answer this question. So, the answer can be found in the next section.
 
 * **How many contigs do you expect? How many do you obtain?**
