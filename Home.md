@@ -86,4 +86,4 @@ This repo and plan is made for paper 4: Metabolic Roles of Uncultivated Bacterio
 * extra analyses are completed **(done)**
 * github-wiki edited and completed **(done)**
 * presentation checked for the last time **(done)**
-* folders_structure
+* folders_structure **(done)**
