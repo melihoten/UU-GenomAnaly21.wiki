@@ -421,10 +421,26 @@ The predicted organism was **Pseudomonas knackmussii** because it was the only o
 
 * ### BIN_6
 
-There are 3 organisms predicted, but Stenotrophomonas maltophilia K279a was the only one who matches with PhyloPhlan results. However, no pathway has been found for this bin.
+There are 3 organisms predicted, but Stenotrophomonas maltophilia K279a was the only one that matches with PhyloPhlan results. However, no pathway has been found for this bin.
+
+![Resim29](https://user-images.githubusercontent.com/61825783/119383141-478d0180-bcc3-11eb-90f9-cac489ec6024.png)
 
 ![Screenshot_3](https://user-images.githubusercontent.com/61825783/119392669-57f7a900-bcd0-11eb-9d54-eef85c9c9e33.png)
 
 ![Screenshot_1](https://user-images.githubusercontent.com/61825783/119392995-bae94000-bcd0-11eb-8479-13ba4fcd60f2.png)
 
 ![Screenshot_2](https://user-images.githubusercontent.com/61825783/119393227-f6840a00-bcd0-11eb-9ad0-58665e34b136.png)
+
+* ### BIN_7
+Again, there are 4 organisms predicted, but Methyloglobulus morosus was the only one that matches with PhyloPhlan results. 
+
+![Resim26](https://user-images.githubusercontent.com/61825783/119383160-4bb91f00-bcc3-11eb-93dc-812bb16ea12c.png)
+
+![Resim31](https://user-images.githubusercontent.com/61825783/119394090-17992a80-bcd2-11eb-8541-86f9666c5c23.png)
+
+![Screenshot_1](https://user-images.githubusercontent.com/61825783/119394112-1cf67500-bcd2-11eb-861f-ab0c4409d43c.png)
+
+![Screenshot_2](https://user-images.githubusercontent.com/61825783/119394126-2089fc00-bcd2-11eb-84e3-a59b023d921d.png)
+
+![Resim32](https://user-images.githubusercontent.com/61825783/119394140-2384ec80-bcd2-11eb-8de7-0fff7168ea9d.png)
+
