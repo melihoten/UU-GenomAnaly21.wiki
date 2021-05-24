@@ -445,7 +445,7 @@ Again, there are 4 organisms predicted, but Methyloglobulus morosus was the only
 ![Resim32](https://user-images.githubusercontent.com/61825783/119394140-2384ec80-bcd2-11eb-8de7-0fff7168ea9d.png)
 
 * ### BIN_13
-Here, there are 2 organisms predicted by STRING, however, PhyloPhlan could not present any information related to Bin_13. I also checked CheckM, but it also just provided that the organism is a bacteria. So, I made pathway reconstructions for both organisms: Bordetella hinzii and Oxalobacter formigenes OXCC13.
+Here, there are 2 organisms predicted by STRING, however, PhyloPhlan could not present any information related to Bin_13. I also checked CheckM, but it also just provided that the organism is a bacteria. So, I made pathway reconstructions for both organisms: Bordetella hinzii and Oxalobacter formigenes OXCC13. However, in total there is only one pathway has been found: RNA degradation.
 
 ![Resim28](https://user-images.githubusercontent.com/61825783/119383182-4f4ca600-bcc3-11eb-85bf-3e3e8446f479.png)
 
@@ -456,3 +456,13 @@ Here, there are 2 organisms predicted by STRING, however, PhyloPhlan could not p
 ![Screenshot_2](https://user-images.githubusercontent.com/61825783/119395496-df92e700-bcd3-11eb-832d-3eae6d0d63b3.png)
 
 ![Screenshot_4](https://user-images.githubusercontent.com/61825783/119395506-e4579b00-bcd3-11eb-933e-fe5efc9abced.png)
+
+* ### BIN_20
+I continued with Bin_20. There are 3 organisms predicted by STRING, however, PhyloPhlan could not present any information related to this bin as well. I also checked CheckM, but it also just provided that the organism is a bacteria. I checked all organisms, but I could not find any pathways related to these genes and organisms.
+
+![Resim27](https://user-images.githubusercontent.com/61825783/119383204-54a9f080-bcc3-11eb-98ae-8074703948b4.png)
+
+![Screenshot_3](https://user-images.githubusercontent.com/61825783/119396339-056cbb80-bcd5-11eb-8dca-736c1179529f.png)
+
+![Screenshot_5](https://user-images.githubusercontent.com/61825783/119396354-0867ac00-bcd5-11eb-8081-1689ccd8f0e4.png)
+
