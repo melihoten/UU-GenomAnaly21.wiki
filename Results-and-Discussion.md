@@ -94,41 +94,70 @@ The quality of the data is stored as ASCII characters where each character shows
 All 4 DNA reads are very good since each sequence has Q-scores of more than 30. Untrimmed RNA reads had a really bad quality which almost all of them ended up in Q-scores about 2. After trimming, they also resulted in really good FastQC results with Q-scores of about 30. Some of them were lower than 30, but these had scores around 26 which still being accepted as a good read since they are not lower than 20. Overall, the data that I used in this project had a good quality.
 
 * **What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?**
-Generally, adapter sequences in the Illumina reads found at the end of the sequences cause a decrease in the quality. So, I removed them with trimming. Also, the accumulation of errors during the sequencing cycles causes a decrease in the quality. This is a fact that we can see from all reads that the sequence quality is lower towards the end of the reads. Any reason that causes us to have a bad quality of reads will cause problems during subsequent analyses. For example, due to the adaptors and this error accumulation, the end of reads may face aligning and mapping problems. So, we should be aware of them before starting the analyses and try to solve them.
+Generally, adapter sequences in the Illumina reads found at the end of the sequences cause a decrease in the quality. So, I removed them with trimming. Also, the accumulation of errors during the sequencing cycles causes a decrease in the quality. This is a fact that we can see from all reads that the sequence quality is lower towards the end of the reads. Any reason that causes me to have a bad quality of reads will cause problems during subsequent analyses. For example, due to the adaptors and this error accumulation, the end of reads may face aligning and mapping problems. So, we should be aware of them before starting the analyses and try to solve them.
 
 ## **Trimming**
 * **How many reads have been discarded after trimming?**
 
+* SRR4342137 before trimming total seqs: 1,304,686
+After trimming: 834,308 (paired)  -> 470,378 were discarded
+
+
+* SRR4342139 before trimming total seqs: 1,213,040
+After trimming: 700,394 -> 512.646 were discarded
+
+
+* 983,024 reads were discarded in total.
+
 * **How can this affect your future analyses and results?**
-
+This will help me to get better results because we remove adapters and low-quality base calls. My results will be more accurate and less error-prone. However, losing so much information would also affect my results with an incomplete transcriptome or lower number of expressions. So, there is a trade-off between the number of reads and the quality of the reads. Even if a big amount of data were removed, I still have the majority of the reads. So, it should not affect my analyses in a very bad way.
 * **How is the quality of your data after trimming?**
-
+They became better, Q-scores vary between 26-40 which indicates the quality is good enough.
 * **What do the LEADING, TRAILING and SLIDINGWINDOW options do?**
-
+* LEADING: delete all bases at the beginning of a sequence which is N or below a quality threshold that the user defines
+* TRAILING: delete all bases at the end of a sequence which is N or below a quality threshold that the user defines
+* SLIDINGWINDOW: scan the reads with a sliding window whose size is defined by the user, calculating the average score and cutting when the average quality per base drops below the quality score defined by the user.
 
 ***
 
 ***
 # **2-DNA assembly (Megahit)**
+In this section of the project, I made the DNA assembly using Megahit. Basically, I produced contigs from the DNA reads. I used the same parameters with the original paper which are: 
+
+* --kmin-1pass
+* --k-min 65
+* --k-max 105
+* --k-step 10
+
+Also, I should mention that I made 3 DNA assemblies at this step; which one for only the first DNA read, one for only the second DNA read, and one for the combination of DNA reads. Their results will be discussed in the next step.
+
 ## **Manual Questions**
 * **What information can you get from the plots and reports given by the assembler (if you get any)?**
+I needed to make the assembly evaluation to answer this question. So, the answer can be found in the next section.
 
 * **What intermediate steps generate informative output about the assembly?**
+I needed to make the assembly evaluation to answer this question. So, the answer can be found in the next section.
 
 * **How many contigs do you expect? How many do you obtain?**
+In the original paper, they produced 28,080 contigs bigger than 3 kbp size. Since I am using a subset of the original paper, I was expecting to have fewer contigs than what they produced. For my first assembly (only with the 1st DNA read), I had 11746 contigs bigger than 3kbp. For my second assembly (only with the 2nd DNA read), I had 10040 contigs bigger than 3kbp. For the last assembly (combination of DNA reads), I had 9744 contigs bigger than 3kbp.
 
 * **What is the difference between a ‘contig’ and a ‘unitig’?**
+A contig is the set of reads that includes all the reads and leaves no gaps and a multiple sequence alignment of the reads. So basically, it represents a consensus sequence. In practice, contigs consist of one or more unitigs. However, a unitig is a special kind of contig, also named as high-confidence contigs. Ideally, it is fully consistent with all the data: reads, overlaps, and mate constraints.
 
 * **What is the difference between a ‘contig’ and a ‘scaffold’?**
+A scaffold is an ordered and oriented set of one or more contigs with distances assigned to the gaps between contigs. A scaffold implies a single sequence that possibly includes gaps.
 
 * **What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?**
+A k-mer is a subsequence of length k contained in the sequence. In this project, I used --k-min 65 --k-max 105 --k-step 10. --kmin is the minimum k-mer size, and --kmer is the maximum k-mer size, and --k-step is the increment of kmer size of each iteration. K-mers should be big enough to be able to truly predict repeats. If they are shorter than repeats, k-mers can't recognize the repeats. If we have really short k-mers this will cause a need for high computational power, but a small k-mer size reduces the errors in the overlapping regions. Long than enough k-mers will decrease the complexity of the assembly algorithm. There is again a trade-off between overlapping regions and repeating regions. So, we should know very well our and the k-mers should be selected very carefully, not shorter or longer than needed. 
 
 * **Some assemblers can include a read-correction step before doing the assembly. What is this step doing?**
+Many short-read assemblers perform error correction steps prior to the assembly. They are especially useful when doing an assembly using the de Bruijn algorithm since this algorithm is sensitive to errors. However, this step may cause problems sometimes. While it is generally effective in detecting and fixing random sequencing errors, it treats each read as a single read and therefore fails to utilize the pairing information. This may result in overcorrecting the reads coming from low coverage regions as the actual location of the paired-end read is not taken into account. 
 
 * **How different do different assemblers perform for the same data?**
+Since I did not perform different assemblers on my data, I don't have the exact answer. However, if I answer this question theoretically, I would say; as different assemblers use different underlying algorithms to generate contigs, they may align to different reference sequences, and they will create different numbers and sizes of contigs.
 
 * **Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
-
+I would like to see alternative genetic codes like R/Y/S/W/K/M/B/D/H/V/N (IUPAC codes for variants), but there was not any alternative genetic code in my final contigs.
 ***
 
 ***
