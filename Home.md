@@ -22,6 +22,11 @@ This repo and plan is made for paper 4: Metabolic Roles of Uncultivated Bacterio
 
 
 * **Types of data:** RNA and DNA data of bacteria. 
+
+* **Organization of the data**
+
+![Screenshot_9](https://user-images.githubusercontent.com/61825783/119403150-31d90580-bcde-11eb-9238-75a00f131e3e.png)
+
 ***
 
 
