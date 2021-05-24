@@ -3,10 +3,11 @@
 In this section, I made quality control and required preprocesses to the raw data. FastQC was used to evaluate the quality of the raw data before we start the project. The outputs that I gathered from FastQC will help me understand what my reads look like. I had Illumina paired-end reads for both DNA and RNA (in the .fastqc format) and, FastQC reported some graphical statistics about these reads. 
 
 The second part of this preprocessing section was to use Trimmomatic to make some editing with my RNA reads. Since DNA reads were already trimmed and they had good FastQC results, I did not use Trimmomatic on DNA reads. With using Trimmomatic, I removed;
--adapter sequences
--the leading and trailing bases with quality below 3
--sequences where the average quality per base is below 15 in a 4-base wide sliding window
--all reads shorter than 36 bases.
+* -adapter sequences
+* -the leading and trailing bases with quality below 3
+* -sequences where the average quality per base is below 15 in a 4-base wide sliding window
+* -all reads shorter than 36 bases.
+
 Used Trimmomatic input parameters: PE LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
 ***
 
@@ -75,6 +76,13 @@ Used Trimmomatic input parameters: PE LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MI
 ## **Manual Questions**
 ## **FastQC**
 * **What is the structure of a FASTQ file?**
+
+It is a text-based file that uses 4 lines per sequence. These 4 lines include the sequence identifier, the raw sequence letters, "+" with the same sequence identifier as the first, and the quality values for the sequence in the second line (in ASCII characters). Basically, it looks like:
+
+* @SEQ_ID
+* GATTTGGGGTTCAAAGCAGTATCGATCAAATAGTAAATCCATTTGTTCAACTCACAGTTT
+* "+"
+* !''*((((***+))%%%++)(%%%%).1***-+*''))**55CCF>>>>>>CCCCCCC65
 
 * **How is the quality of the data stored in the FASTQ files? How are paired reads identified?**
 
