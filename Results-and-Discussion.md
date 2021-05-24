@@ -85,6 +85,10 @@ It is a text-based file that uses 4 lines per sequence. These 4 lines include th
 * !''*((((***+))%%%++)(%%%%).1***-+*''))**55CCF>>>>>>CCCCCCC65
 
 * **How is the quality of the data stored in the FASTQ files? How are paired reads identified?**
+The quality of the data is stored as ASCII characters where each character shows a different Q-score. The Quality Score (Q Score) of a base is an integer value representing the estimated probability of an error (the base being incorrect). The Q-score is ranging between 0-40 which 40 represents the max. quality. Generally, a Q-score lower than 20 is accepted as a bad read. Paired reads have the same filename and an indicator that shows the pair. For example, SRR4342129_1 and SRR4342129_2 are paired reads and the _2 indicates the reverse reads.
+
+![Resim1](https://user-images.githubusercontent.com/61825783/119341938-adae6000-bc94-11eb-9557-6d659949716c.png)
+
 
 * **How is the quality of your data?**
 
