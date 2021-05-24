@@ -400,3 +400,21 @@ In the metagenomics project, our initial aim is to check if an organism is found
 ![Resim28](https://user-images.githubusercontent.com/61825783/119383182-4f4ca600-bcc3-11eb-85bf-3e3e8446f479.png)
 
 ![Resim27](https://user-images.githubusercontent.com/61825783/119383204-54a9f080-bcc3-11eb-98ae-8074703948b4.png)
+
+
+***
+# **10-Metabolic pathway reconstructions for chosen bins (STRING)**
+
+As the first extra analysis, I performed pathway reconstructions using STRING. I also tried to predict exact species names with STRING by combining the information gathered via Htseq about expressed proteins and the taxonomic information gathered via PhyloPhlan. This analysis helped me to have an opinion about the exact organism names of some bins and related pathways of them.
+
+* ### BIN_3
+
+The predicted organism was **Pseudomonas knackmussii** because it was the only organism found in the database with which the protein queries matched.
+
+![Resim30](https://user-images.githubusercontent.com/61825783/119383124-43f97a80-bcc3-11eb-817b-ca949ff361d3.png)
+
+![3_1](https://user-images.githubusercontent.com/61825783/119386102-5c6b9400-bcc7-11eb-87bf-f755c2b1660d.png)
+
+![3_2](https://user-images.githubusercontent.com/61825783/119386114-5fff1b00-bcc7-11eb-8d42-a198892beedb.png)
+
+![3_3](https://user-images.githubusercontent.com/61825783/119386134-642b3880-bcc7-11eb-8861-10d7cc3d9942.png)
