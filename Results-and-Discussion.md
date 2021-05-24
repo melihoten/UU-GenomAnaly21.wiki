@@ -150,3 +150,22 @@ Joined assembly evaluation
 * **What intermediate steps generate informative output about the assembly?**
 
 
+***
+
+
+***
+# **4-Binning (Metabat)**
+## **Manual Questions**
+* **Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?**
+
+* **Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.**
+
+* **Do the numbers add up? Is this expected? What does it mean?**
+
+![Resim19](https://user-images.githubusercontent.com/61825783/119325445-286d8000-bc81-11eb-8e05-1efc2bffc45e.png)
+
+![Resim20](https://user-images.githubusercontent.com/61825783/119325468-2e636100-bc81-11eb-9cda-82c41edebed8.png)
+
+
+
+***
