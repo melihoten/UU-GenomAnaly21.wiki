@@ -6,10 +6,13 @@ This repo and plan is made for paper 4: Metabolic Roles of Uncultivated Bacterio
 ***
 
 
-* **Aim of the study:** to assemble genomes of bacteria found in different regions of the Gulf of Mexico dead zone and uses metatranscriptomic data to assess their metabolic activity
+## * **Aim of the study:** 
+
+to assemble genomes of bacteria found in different regions of the Gulf of Mexico dead zone and uses metatranscriptomic data to assess their metabolic activity
 
 
-* **Analyses that will be used during the project:**
+## * **Analyses that will be used during the project:**
+
 * Data preprocessing (Trimmomatic and FastQC)
 * DNA assembly (Megahit)
 * DNA assembly evaluation (Quast)
@@ -21,15 +24,16 @@ This repo and plan is made for paper 4: Metabolic Roles of Uncultivated Bacterio
 * Analysis of activity (Htseq)
 
 
-* **Types of data:** RNA and DNA data of bacteria. 
+## * **Types of data:** 
 
-* **Organization of the data:**
+RNA and DNA data of bacteria. 
+
+## * **Organization of the data:**
 
 ![Screenshot_9](https://user-images.githubusercontent.com/61825783/119403150-31d90580-bcde-11eb-9238-75a00f131e3e.png)
 
-***
 
-* **Extra analyses:**
+## * **Extra analyses:**
 
 * Metabolic pathway reconstructions for chosen bins (STRING)
 * Abundance of different organisms/bins (MetaPhlAn)
