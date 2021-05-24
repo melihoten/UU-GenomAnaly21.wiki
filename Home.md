@@ -73,5 +73,12 @@ This repo and plan is made for paper 4: Metabolic Roles of Uncultivated Bacterio
 **WEEK 7:**
 * extra analyses are completed **(done)**
 * protein counts for each bin calculated **(done)**
-* pathway analysis for 5 bins made 
-* presentation prepared 
+* pathway analysis for 5 bins made **(done)**
+* presentation prepared **(done)**
+
+***
+**WEEK 8:**
+* extra analyses are completed **(done)**
+* github-wiki edited and completed **(done)**
+* presentation checked for the last time **(done)**
+* folders_structure
