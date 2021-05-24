@@ -181,3 +181,25 @@ Joined assembly evaluation
 * **How precise are the taxonomic ID’s you initially got?**
 
 * **Is it useful to have a rough ID of your assembled genome? Why?**
+
+
+***
+# **6-Functional Annotation (Prokka)**
+
+![Resim21](https://user-images.githubusercontent.com/61825783/119327872-bd717880-bc83-11eb-9332-53735a57f1aa.png)
+
+![Resim22](https://user-images.githubusercontent.com/61825783/119327893-c2362c80-bc83-11eb-9948-4eab55228982.png)
+
+![Resim23](https://user-images.githubusercontent.com/61825783/119327902-c6fae080-bc83-11eb-8c8c-905fbd386768.png)
+
+
+## **Manual Questions**
+* **What types of features are detected by the software? Which ones are more reliable a priori?**
+
+* **How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
+
+* **Why is it more difficult to do the functional annotation in eukaryotic genomes?**
+
+* **How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?**
+
+* **How can you evaluate the quality of the obtained functional annotation?**
