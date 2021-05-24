@@ -85,15 +85,18 @@ It is a text-based file that uses 4 lines per sequence. These 4 lines include th
 * !''*((((***+))%%%++)(%%%%).1***-+*''))**55CCF>>>>>>CCCCCCC65
 
 * **How is the quality of the data stored in the FASTQ files? How are paired reads identified?**
+
 The quality of the data is stored as ASCII characters where each character shows a different Q-score. The Quality Score (Q Score) of a base is an integer value representing the estimated probability of an error (the base being incorrect). The Q-score is ranging between 0-40 which 40 represents the max. quality. Generally, a Q-score lower than 20 is accepted as a bad read. Paired reads have the same filename and an indicator that shows the pair. For example, SRR4342129_1 and SRR4342129_2 are the paired reads and the _2 indicates the reverse reads.
 
 ![Resim1](https://user-images.githubusercontent.com/61825783/119341938-adae6000-bc94-11eb-9557-6d659949716c.png)
 
 
 * **How is the quality of your data?**
+
 All 4 DNA reads are very good since each sequence has Q-scores of more than 30. Untrimmed RNA reads had a really bad quality which almost all of them ended up in Q-scores about 2. After trimming, they also resulted in really good FastQC results with Q-scores of about 30. Some of them were lower than 30, but these had scores around 26 which still being accepted as a good read since they are not lower than 20. Overall, the data that I used in this project had a good quality.
 
 * **What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?**
+
 Generally, adapter sequences in the Illumina reads found at the end of the sequences cause a decrease in the quality. So, I removed them with trimming. Also, the accumulation of errors during the sequencing cycles causes a decrease in the quality. This is a fact that we can see from all reads that the sequence quality is lower towards the end of the reads. Any reason that causes me to have a bad quality of reads will cause problems during subsequent analyses. For example, due to the adaptors and this error accumulation, the end of reads may face aligning and mapping problems. So, we should be aware of them before starting the analyses and try to solve them.
 
 ## **Trimming**
@@ -110,10 +113,14 @@ After trimming: 700,394 -> 512.646 were discarded
 * 983,024 reads were discarded in total.
 
 * **How can this affect your future analyses and results?**
+
 This will help me to get better results because we remove adapters and low-quality base calls. My results will be more accurate and less error-prone. However, losing so much information would also affect my results with an incomplete transcriptome or lower number of expressions. So, there is a trade-off between the number of reads and the quality of the reads. Even if a big amount of data were removed, I still have the majority of the reads. So, it should not affect my analyses in a very bad way.
 * **How is the quality of your data after trimming?**
+
 They became better, Q-scores vary between 26-40 which indicates the quality is good enough.
+
 * **What do the LEADING, TRAILING and SLIDINGWINDOW options do?**
+
 * LEADING: delete all bases at the beginning of a sequence which is N or below a quality threshold that the user defines
 * TRAILING: delete all bases at the end of a sequence which is N or below a quality threshold that the user defines
 * SLIDINGWINDOW: scan the reads with a sliding window whose size is defined by the user, calculating the average score and cutting when the average quality per base drops below the quality score defined by the user.
@@ -139,24 +146,31 @@ I needed to make the assembly evaluation to answer this question. So, the answer
 I needed to make the assembly evaluation to answer this question. So, the answer can be found in the next section.
 
 * **How many contigs do you expect? How many do you obtain?**
+
 In the original paper, they produced 28,080 contigs bigger than 3 kbp size. Since I am using a subset of the original paper, I was expecting to have fewer contigs than what they produced. For my first assembly (only with the 1st DNA read), I had 11746 contigs bigger than 3kbp. For my second assembly (only with the 2nd DNA read), I had 10040 contigs bigger than 3kbp. For the last assembly (combination of DNA reads), I had 9744 contigs bigger than 3kbp.
 
 * **What is the difference between a ‘contig’ and a ‘unitig’?**
+
 A contig is the set of reads that includes all the reads and leaves no gaps and a multiple sequence alignment of the reads. So basically, it represents a consensus sequence. In practice, contigs consist of one or more unitigs. However, a unitig is a special kind of contig, also named as high-confidence contigs. Ideally, it is fully consistent with all the data: reads, overlaps, and mate constraints.
 
 * **What is the difference between a ‘contig’ and a ‘scaffold’?**
+
 A scaffold is an ordered and oriented set of one or more contigs with distances assigned to the gaps between contigs. A scaffold implies a single sequence that possibly includes gaps.
 
 * **What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?**
+
 A k-mer is a subsequence of length k contained in the sequence. In this project, I used --k-min 65 --k-max 105 --k-step 10. --kmin is the minimum k-mer size, and --kmer is the maximum k-mer size, and --k-step is the increment of kmer size of each iteration. K-mers should be big enough to be able to truly predict repeats. If they are shorter than repeats, k-mers can't recognize the repeats. If we have really short k-mers this will cause a need for high computational power, but a small k-mer size reduces the errors in the overlapping regions. Long than enough k-mers will decrease the complexity of the assembly algorithm. There is again a trade-off between overlapping regions and repeating regions. So, we should know very well our and the k-mers should be selected very carefully, not shorter or longer than needed. 
 
 * **Some assemblers can include a read-correction step before doing the assembly. What is this step doing?**
+
 Many short-read assemblers perform error correction steps prior to the assembly. They are especially useful when doing an assembly using the de Bruijn algorithm since this algorithm is sensitive to errors. However, this step may cause problems sometimes. While it is generally effective in detecting and fixing random sequencing errors, it treats each read as a single read and therefore fails to utilize the pairing information. This may result in overcorrecting the reads coming from low coverage regions as the actual location of the paired-end read is not taken into account. 
 
 * **How different do different assemblers perform for the same data?**
+
 Since I did not perform different assemblers on my data, I don't have the exact answer. However, if I answer this question theoretically, I would say; as different assemblers use different underlying algorithms to generate contigs, they may align to different reference sequences, and they will create different numbers and sizes of contigs.
 
 * **Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
+
 I would like to see alternative genetic codes like R/Y/S/W/K/M/B/D/H/V/N (IUPAC codes for variants), but there was not any alternative genetic code in my final contigs.
 ***
 
@@ -194,12 +208,14 @@ Joined assembly evaluation
 
 ## **Manual Questions**
 * **What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)**
+
 N50 is the shortest contig length needed to cover 50% of the genome. Also, N90 is the shortest contig length needed to cover 90% of the genome. For example, consider 9 contigs with the lengths 2,3,4,5,6,7,8,9, and 10; their sum is 54, half of the sum is 27, and the size of the genome also happens to be 54. 50% of this assembly would be 10 + 9 + 8 = 27 (half the length of the sequence). Thus the N50=8, which is the size of the contig which, along with the larger contigs, contain half of the sequence of a particular genome. Given a set of contigs, each with its own length, the L50 count is defined as the smallest number of contigs whose length sum makes up half of the genome size. From the example above the L50=3. 
 
 These stats give us a broad view of how the assembly is and how much it is fragmented. Generally, an N50 score bigger than 1000bp tells us our assembly is good enough. If it is smaller than 1000bp, one can think like the assembly did not go well. The reads that are over 1,000 bp in length are long enough to contain an exon or two, or even an entire gene. But if it is shorter than 1000 bp, it is not desirable to fill up an assembly with an abundance of overly short sequences, even if they represent accurate, and unique, biological sequences from the genome of interest. So it has always been common to remove very short contigs from an assembly.
 In my opinion, a combination of the number of ORFs and N50 gives the best summary of the assembly.
 
 * **Why do you think your assembly is better/worse than the public one?**
+
 * The public assembly utilized all reads and produced 28,080 contigs >3 kbp totaling 217,715,956 bp. Of these, 303 contigs were over 50 kbp, 72 were over 100 kbp, and the largest contig was just under 495 kbp.
 * My last assembly utilized two reads and produced 9744 contigs >3kbp totaling 143,823,242 bp; and 3941 contigs >5kbp totaling 41,599,652 bp. Of these, 55 contigs were over 50kbp, and the largest contig was around 266.140bp. So basically, the public (paper’s) assembly looks better than mine. Because they had longer contigs and they used more data than I used.
 
@@ -208,11 +224,12 @@ In my opinion, a combination of the number of ORFs and N50 gives the best summar
 Metaquast uses a certain number of databases, so it is possible that the reference genomes that used during MetaQuast were not a good match for my genomes and my assembly. This sounds really acceptable with this study since we are trying to identify uncultivated bacteria from the sample, and they may not yet be available in public databases. So, I would not conclude my assembly is bad because of a few contigs map back to the reference genome.
 
 * **What information can you get from the plots and reports given by the assembler (if you get any)?**
+
 By the outputs of the assembly evaluation, I have insights about the reference genomes and how fragmented my assemblies are. The plots give information about the length and the numbers of the contigs. Also, GC content information is critical to evaluate the analyses.
 
 * **What intermediate steps generate informative output about the assembly?**
-Reference genomes and intermediate contigs that are produced during the assembly using different k-mer lengths can be informative about the assembly.
 
+Reference genomes and intermediate contigs that are produced during the assembly using different k-mer lengths can be informative about the assembly.
 
 ***
 
@@ -222,6 +239,7 @@ Reference genomes and intermediate contigs that are produced during the assembly
 After DNA assembly, I produced contigs. These contigs should be classified into groups. These classifications were made by Metabat and I produced bins. Again, I perform 3 binning analyses based on my 3 different pathways (only the first DNA read, only the second DNA read, and their combination).
 ## **Manual Questions**
 * **Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?**
+
 MetaBAT calculates their probabilistic distances based on tetranucleotide frequency (TNF) and abundance (i.e., mean base coverage), then the two distances are integrated into one composite distance. 
 
 A tetra-nucleotide is a fragment of DNA sequence with 4 bases (e.g. AGTC or TTGG). By this technique, information of each genome sequence is now as counts of 256 tetra-nucleotides. When two genome sequences are similar, the more correlated these tetra-nucleotide patterns are. Therefore, the statistical measures of tetra-nucleotide frequency correlation between two genome sequences can be roughly used to determine the genome-relatedness of two genomes. Tetra-nucleotide correlation coefficient ranges from 0 to 1, and two identical genomes would produce 1.0.
@@ -304,18 +322,26 @@ I would use another annotation and check if the results are similar. Also, we wo
 
 ***
 # **7-Phylogenetic Placement (PhyloPhlan)**
+After annotation step, I made a phylogenetic placement analysis to see the microbial diversity in the sample. PhyloPhlan was used to make this analysis.
 
 ![Resim25](https://user-images.githubusercontent.com/61825783/119331239-6f5e7400-bc87-11eb-8248-93a522ae1cf4.png)
 
+![Screenshot_1](https://user-images.githubusercontent.com/61825783/119369703-c2025500-bcb4-11eb-9240-b96aae7fcbe4.png)
+
 ## **Manual Questions**
 * **How precise are the taxonomic ID’s you got?**
+
+They are more precise than the CheckM results, but I think they are not precise enough. I would expect to see exact species names. Phylophlan provided me information until the genus category, but it did not provide information for all bins in my analyses. 
+
 > * **How could you improve them?**
-
+I could improve it by using different software which uses more databases and libraries.
+ 
 > * **What are the implications of erroneous IDs to the analyses?**
-
+It may cause so many problems since taxonomic information is very critical. For example, about this project, if we defined the organisms wrongly we would detect some organisms in this dead zone which in real life these organisms can't survive in such a place. Another example might be about pathway construction: while constructing pathways, we may need to define organisms. Since we have wrong taxonomies for our organisms, we would end up with wrong pathways, etc. The examples can be expanded.
 ***
 
 # **8-Aligner/Mapping (BWA + Samtools)**
+In this section, I mapped the transcriptome data against all bins produced before in this project. BWA was used for mapping and a couple of post-mapping analyses made using Samtools.
 
 ![Resim24](https://user-images.githubusercontent.com/61825783/119328923-efcfa580-bc84-11eb-81a2-872e397008b8.png)
 
@@ -323,21 +349,32 @@ I would use another annotation and check if the results are similar. Also, we wo
 ## **BWA**
 * **What percentage of your reads map back to your contigs? Why do you think that is?**
 
+The numbers and the percentages can be seen in the table above. The numbers of reads map back to my contigs is really low but this is predictable since I am doing a metagenomic analysis. The transcriptome data comprised of all organisms present in the study, but here we mapped them to one organism at a time. Also, we used a part of the original data and we discarded some bins before in this project. 
+
 * **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
+
+It differs between prokaryotic and eukaryotic projects. In prokaryotes, gene prediction = protein prediction. But gene prediction is not equal to protein prediction in eukaryotes. Eukaryotic genomes have alternative splicing feature and exons and introns in contrast to prokaryotic. This fact will cause differences in matching and mapping DNA and RNA reads. 
 
 * **What percentage of reads map to genes?**
 
-* **How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?**
+The output I gathered from BWA is not capable to answer this question. So, theoretically, I would say it differs between prokaryotic and eukaryotic organisms. In theory, prokaryotic reads should be mapped to genes more than eukaryotic organisms do.
 
 * **What do you interpret from your read coverage differences across the genome?**
 
+The difference in the read coverage of the bins can either be reasoned from a difference in transcription activity or the abundance of the bins. More data and further analyses are needed to have a conclusion about this. I need to know the relative abundance of the organisms and their transcription activities. Also as a general fact, read coverage changes across the genome in a random and independent manner. Reads are not distributed evenly over an entire genome.
+
 * **Do you see big differences between replicates?**
+
+Seems like the reads have more coverage on the first replicate generally. However, there are 5 reads which have more coverage on the second replicate. So, I think this is random and not something with biological reasoning.
 
 ## **Samtools**
 * **What is the structure of a SAM file, and how does it relate to a BAM file?**
 
+A SAM (Sequence Alignment Map) file is a TAB-delimited text file consisting of an optional header section and an alignment section. Each alignment line has 11 mandatory fields for essential alignment information such as mapping position, and a variable number of optional fields for flexible or aligner-specific information. A BAM (Binary Alignment Map) file is the binary and human-readable version of a SAM file, but they store the same information.
+
 * **What is the structure of vcf and bcf files?**
 
+VCF is a text file format that contains meta-information lines, a header line, and then data lines each containing information about a position in the genome. BCF, or the binary variant call format, is the binary version of VCF. It keeps the same information in VCF, while much more efficient to process especially for many samples. The relationship between BCF and VCF is similar to that between BAM and SAM.
 
 ***
 # **9-Analysis of activity of different bins (Htseq)**
