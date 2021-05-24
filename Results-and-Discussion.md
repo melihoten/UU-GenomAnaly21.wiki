@@ -444,3 +444,15 @@ Again, there are 4 organisms predicted, but Methyloglobulus morosus was the only
 
 ![Resim32](https://user-images.githubusercontent.com/61825783/119394140-2384ec80-bcd2-11eb-8de7-0fff7168ea9d.png)
 
+* ### BIN_13
+Here, there are 2 organisms predicted by STRING, however, PhyloPhlan could not present any information related to Bin_13. I also checked CheckM, but it also just provided that the organism is a bacteria. So, I made pathway reconstructions for both organisms: Bordetella hinzii and Oxalobacter formigenes OXCC13.
+
+![Resim28](https://user-images.githubusercontent.com/61825783/119383182-4f4ca600-bcc3-11eb-85bf-3e3e8446f479.png)
+
+![Screenshot_3](https://user-images.githubusercontent.com/61825783/119395118-5c719100-bcd3-11eb-8d47-919c39de3130.png)
+
+![Screenshot_1](https://user-images.githubusercontent.com/61825783/119395481-dace3300-bcd3-11eb-87ea-1b0919f43f6b.png)
+
+![Screenshot_2](https://user-images.githubusercontent.com/61825783/119395496-df92e700-bcd3-11eb-832d-3eae6d0d63b3.png)
+
+![Screenshot_4](https://user-images.githubusercontent.com/61825783/119395506-e4579b00-bcd3-11eb-933e-fe5efc9abced.png)
