@@ -231,9 +231,12 @@ The coverage of a contig is the average number of reads per base from the sample
 These two stats give insights into phylogenetic relations.
 
 * **Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.**
+
 I have 190,394 contigs in my metagenome assembly, and I have 12,007 contigs in my bins.
 
 * **Do the numbers add up? Is this expected? What does it mean?**
+
+The numbers are different. Not all contigs in the assembly assigned to bins. Almost 175k contigs are missing. Binning is the process of grouping contigs and assigning them to an individual genome. So, those contigs that missing do not share any similarities with the bins so they did not assigned. Another reason for this is the filters that Metabat uses and the binning of the assembled contigs or unassembled reads is still a major bottleneck. Binning consists of the clustering of contigs or reads that apparently originate from the same source population. The advantage of compositional approaches is that they are able to bin contigs with genes that are not homologous to the reference species. This advantage is essential because even closely related species share only a relatively small core genome and the detection of non-homologous genes in related species is the essence of unraveling new function-identity relationships.
 
 ![Resim19](https://user-images.githubusercontent.com/61825783/119325445-286d8000-bc81-11eb-8e05-1efc2bffc45e.png)
 
@@ -243,18 +246,26 @@ I have 190,394 contigs in my metagenome assembly, and I have 12,007 contigs in m
 
 ***
 # **5-Binning evaluation (CheckM)**
+In this section, I evaluated the bins produced by Metabat by using CheckM. CheckM provides a set of tools for assessing the quality of genomes that is very useful when working with metagenomes. It gives you several basic statistics of the genomes/bins, calculates the estimated completeness and contamination, and gives you a rough taxonomic ID.
 
 ![Screenshot_1](https://user-images.githubusercontent.com/61825783/119327301-1e4c8100-bc83-11eb-8f1b-c56d3dfe4b3e.png)
 
 ## **Manual Questions**
 * **How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?**
 
+CheckM uses single-copy genes to evaluate the completeness and contamination of a genome. If all the genes are found in the genome then completeness is 100%. If they appear more than once then it's probably contaminated (because two copies are usually lethal). The completeness is an estimate of the fraction of genes that are actually found in the bin. The contamination is based on the number of multicopy marker genes identified in each marker set.
+I think this output gives great information about our data but it might not reflect the actual completeness and contamination. Since we are using a part of the original data and marker genes to evaluate the bins, the actual completeness is probably different.  Also, taking into account that some of the species haven't been sequenced previously, the contigs may be assigned to the wrong bins and this may cause wrong contamination. However, I took care of the contamination result, because it checks if a marker is found more than once (even 5 times) in a bin. If a marker is found 5 times, there is certainly contamination. 
+
 * **What is the difference between the estimates of “contamination” and “heterogeneity”?**
+They are giving information on different levels of the taxonomy. Heterogeneity refers to contamination from the presence of contigs from multiple strains, while contamination results from the presence of contigs from more divergent organisms. High strain heterogeneity suggests the majority of reported contamination is from one or more closely related organisms. Contamination >100% indicates the recovered bin likely contains multiple organisms. 
+
 
 * **How precise are the taxonomic ID’s you initially got?**
 
-* **Is it useful to have a rough ID of your assembled genome? Why?**
+They are not so much precise since most of them are on kingdom level like bacteria/archaea. The most precise taxonomic ID is on class level (Gammaproteobacteria).
 
+* **Is it useful to have a rough ID of your assembled genome? Why?**
+Yes, it is really useful and important because when running Prokka we need to know if some bins belong to the archaea kingdom. Since the default kingdom is bacteria for Prokka, we should give the kingdom information for archaea. (--kingdom Archaea)
 
 ***
 # **6-Functional Annotation (Prokka)**
