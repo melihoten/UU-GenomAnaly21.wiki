@@ -204,10 +204,6 @@ Joined assembly evaluation
 
 ![Screenshot_1](https://user-images.githubusercontent.com/61825783/119319067-4a173900-bc7a-11eb-9428-836286200135.png)
 
-***
-
-***
-
 ## **Manual Questions**
 * **What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)**
 
@@ -265,6 +261,8 @@ The numbers are different. Not all contigs in the assembly assigned to bins. Alm
 
 
 ***
+
+***
 # **5-Binning evaluation (CheckM)**
 In this section, I evaluated the bins produced by Metabat by using CheckM. CheckM provides a set of tools for assessing the quality of genomes that is very useful when working with metagenomes. It gives you several basic statistics of the genomes/bins, calculates the estimated completeness and contamination, and gives you a rough taxonomic ID.
 
@@ -288,6 +286,9 @@ They are not so much precise since most of them are on kingdom level like bacter
 * **Is it useful to have a rough ID of your assembled genome? Why?**
 
 Yes, it is really useful and important because when running Prokka we need to know if some bins belong to the archaea kingdom. Since the default kingdom is bacteria for Prokka, we should give the kingdom information for archaea. (--kingdom Archaea)
+
+
+***
 
 ***
 # **6-Functional Annotation (Prokka)**
@@ -323,6 +324,8 @@ I would use another annotation and check if the results are similar. Also, we wo
 
 
 ***
+
+***
 # **7-Phylogenetic Placement (PhyloPhlan)**
 After the annotation step, I made a phylogenetic placement analysis to see the microbial diversity in the sample. PhyloPhlan was used to make this analysis.
 
@@ -340,6 +343,8 @@ I could improve it by using different software which uses more databases and lib
  
 > * **What are the implications of erroneous IDs to the analyses?**
 It may cause so many problems since taxonomic information is very critical. For example, about this project, if we defined the organisms wrongly we would detect some organisms in this dead zone which in real life these organisms can't survive in such a place. Another example might be about pathway construction: while constructing pathways, we may need to define organisms. Since we have wrong taxonomies for our organisms, we would end up with wrong pathways, etc. The examples can be expanded.
+***
+
 ***
 
 # **8-Aligner/Mapping (BWA + Samtools)**
@@ -379,6 +384,8 @@ A SAM (Sequence Alignment Map) file is a TAB-delimited text file consisting of a
 VCF is a text file format that contains meta-information lines, a header line, and then data lines each containing information about a position in the genome. BCF, or the binary variant call format, is the binary version of VCF. It keeps the same information in VCF, while much more efficient to process especially for many samples. The relationship between BCF and VCF is similar to that between BAM and SAM.
 
 ***
+
+***
 # **9-Analysis of activity of different bins (Htseq)**
 After mapping RNA reads to a reference, here I calculated how many reads map to different genomic features and the expression levels of particular genes.
 
@@ -403,6 +410,8 @@ In the metagenomics project, our initial aim is to check if an organism is found
 
 ![Resim27](https://user-images.githubusercontent.com/61825783/119383204-54a9f080-bcc3-11eb-98ae-8074703948b4.png)
 
+
+***
 
 ***
 # **10-Metabolic pathway reconstructions for chosen bins (STRING)**
@@ -469,6 +478,8 @@ I continued with Bin_20. There are 3 organisms predicted by STRING, however, Phy
 ![Screenshot_3](https://user-images.githubusercontent.com/61825783/119396339-056cbb80-bcd5-11eb-8dca-736c1179529f.png)
 
 ![Screenshot_5](https://user-images.githubusercontent.com/61825783/119396354-0867ac00-bcd5-11eb-8081-1689ccd8f0e4.png)
+
+***
 
 ***
 # **11-Abundance of different organisms/bins (MetaPhlAn)**
