@@ -257,6 +257,7 @@ CheckM uses single-copy genes to evaluate the completeness and contamination of 
 I think this output gives great information about our data but it might not reflect the actual completeness and contamination. Since we are using a part of the original data and marker genes to evaluate the bins, the actual completeness is probably different.  Also, taking into account that some of the species haven't been sequenced previously, the contigs may be assigned to the wrong bins and this may cause wrong contamination. However, I took care of the contamination result, because it checks if a marker is found more than once (even 5 times) in a bin. If a marker is found 5 times, there is certainly contamination. 
 
 * **What is the difference between the estimates of “contamination” and “heterogeneity”?**
+
 They are giving information on different levels of the taxonomy. Heterogeneity refers to contamination from the presence of contigs from multiple strains, while contamination results from the presence of contigs from more divergent organisms. High strain heterogeneity suggests the majority of reported contamination is from one or more closely related organisms. Contamination >100% indicates the recovered bin likely contains multiple organisms. 
 
 
@@ -265,10 +266,12 @@ They are giving information on different levels of the taxonomy. Heterogeneity r
 They are not so much precise since most of them are on kingdom level like bacteria/archaea. The most precise taxonomic ID is on class level (Gammaproteobacteria).
 
 * **Is it useful to have a rough ID of your assembled genome? Why?**
+
 Yes, it is really useful and important because when running Prokka we need to know if some bins belong to the archaea kingdom. Since the default kingdom is bacteria for Prokka, we should give the kingdom information for archaea. (--kingdom Archaea)
 
 ***
 # **6-Functional Annotation (Prokka)**
+In this section of the project, I annotated the bins which met my selection criteria based on their contamination and completeness. Annotation was used to predict and identify genetic elements encoded in the genome. Prokka was used for this annotation.
 
 ![Resim21](https://user-images.githubusercontent.com/61825783/119327872-bd717880-bc83-11eb-9332-53735a57f1aa.png)
 
@@ -280,13 +283,23 @@ Yes, it is really useful and important because when running Prokka we need to kn
 ## **Manual Questions**
 * **What types of features are detected by the software? Which ones are more reliable a priori?**
 
+The software gives information about all the prediction transcripts (CDS, rRNA, tRNA, tmRNA), number of bases, number of contigs, and CRISPR region/sequences. I think the most reliable ones should be the RNAs (rRNA, tRNA, tmRNA) since those are encoded by highly conserved regions, and would be less susceptible to change.
+
 * **How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
+
+The detection numbers can be found in the table above. I think the authors did not mention these features in the paper. 
 
 * **Why is it more difficult to do the functional annotation in eukaryotic genomes?**
 
+The functional annotation in eukaryotic genomes is more complicated because finding gene regions is not enough. In prokaryotes, gene prediction = protein prediction. However, gene prediction is not equal to protein prediction in eukaryotes. There are several reasons for that: Eukaryotes have alternative splicing because of this we can’t say which exons are used just by looking at the genome data. The splice signals of acceptor and donor sites are quite variable, and signals in upstream regions are more variable than in prokaryotes. Most importantly, eukaryotic genomes, in contrast to prokaryotic, contain introns and exons, and a lot of repetitive sequences.
+
 * **How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?**
 
+We can see the number and the percentage of hypothetical proteins. 48% of the proteins annotated as hypothetical. They are annotated as hypothetical because Prokka could not match them in the databases that Prokka used or their function isn't known. To solve this problem, I would use another annotation software (which uses different databases), or I would manually blast these proteins with a database that is not used by Prokka.
+
 * **How can you evaluate the quality of the obtained functional annotation?**
+
+I would use another annotation and check if the results are similar. Also, we would check the original paper's annotation. When I compared the number of genes found on the original paper and my Prokka analysis, I saw that the number of genes has decreased in my Prokka analysis. They have found 38229 genes (table shown above), and I have found 28051 genes. Since we used a part of the data that they used in the paper, this number seemed OK to me. I could not find any info about the number of rRNA, tRNA, etc. in the paper so I could not compare those. 
 
 
 ***
