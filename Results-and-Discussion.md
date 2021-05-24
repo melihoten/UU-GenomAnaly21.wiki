@@ -203,3 +203,31 @@ Joined assembly evaluation
 * **How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?**
 
 * **How can you evaluate the quality of the obtained functional annotation?**
+
+
+***
+# **7-Aligner/Mapping (BWA + Samtools)**
+
+![Resim24](https://user-images.githubusercontent.com/61825783/119328923-efcfa580-bc84-11eb-81a2-872e397008b8.png)
+
+## **Manual Questions**
+## **BWA**
+* **What percentage of your reads map back to your contigs? Why do you think that is?**
+
+* **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
+
+* **What percentage of reads map to genes?**
+
+* **How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?**
+
+* **What do you interpret from your read coverage differences across the genome?**
+
+* **Do you see big differences between replicates?**
+
+## **Samtools**
+* **What is the structure of a SAM file, and how does it relate to a BAM file?**
+
+* **What is the structure of vcf and bcf files?**
+
+
+***
