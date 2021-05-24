@@ -1,4 +1,7 @@
-# **1-Reads preprocessing (Trimmomatic and FastQC)**
+# **1-Reads preprocessing (Trimmomatic and FastQC)**   
+[Trimming Code](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/0_trim.sh) 
+
+[FastQC Code](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/1_fastqc_all.sh)
 
 In this section, I made quality control and required preprocesses to the raw data. FastQC was used to evaluate the quality of the raw data before we start the project. The outputs that I gathered from FastQC will help me understand what my reads look like. I had Illumina paired-end reads for both DNA and RNA (in the .fastqc format) and, FastQC reported some graphical statistics about these reads. 
 
@@ -129,6 +132,13 @@ They became better, Q-scores vary between 26-40 which indicates the quality is g
 
 ***
 # **2-DNA assembly (Megahit)**
+
+[Megahit for the 1st read](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/2_megahit1.sh)
+
+[Megahit for the 2nd read](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/2_megahit2.sh)
+
+[Megahit for the combined reads](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/2_megahit_all.sh)
+
 In this section of the project, I made the DNA assembly using Megahit. Basically, I produced contigs from the DNA reads. I used the same parameters with the original paper which are: 
 
 * --kmin-1pass
@@ -178,6 +188,11 @@ I would like to see alternative genetic codes like R/Y/S/W/K/M/B/D/H/V/N (IUPAC 
 
 ***
 # **3-DNA assembly evaluation (MetaQuast)**
+
+[Metaquast for two separate assemblies](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/3_metaquast_separated.sh)
+
+[Metaquast for the combined assembly](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/3_metaquast_comb.sh)
+
 In this section of the analyses, I evaluated the 3 different assemblies. I got important statistics about my assemblies.
 
 SRR4342129 (1st DNA read)
@@ -234,6 +249,13 @@ Reference genomes and intermediate contigs that are produced during the assembly
 
 ***
 # **4-Binning (Metabat)**
+
+[Binning for the 1st read](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/4_binning_metabat.sh)
+
+[Binning for the 2nd read](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/4_binning_metabat2.sh)
+
+[Binning for the combined reads](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/4_binning_metabat_comb.sh)
+
 After DNA assembly, I produced contigs. These contigs should be classified. These classifications were made by Metabat and I produced bins. Again, I perform 3 binning analyses based on my 3 different pathways (only the first DNA read, only the second DNA read, and their combination).
 ## **Manual Questions**
 * **Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?**
@@ -264,6 +286,13 @@ The numbers are different. Not all contigs in the assembly assigned to bins. Alm
 
 ***
 # **5-Binning evaluation (CheckM)**
+
+[Binning evaluation for the first binning](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/5_bin_eval_checkm1.sh)
+
+[Binning evaluation for the second binning](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/5_bin_eval_checkm2.sh)
+
+[Binning evaluation for the combined binning](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/5_bin_eval_checkmcomb.sh)
+
 In this section, I evaluated the bins produced by Metabat by using CheckM. CheckM provides a set of tools for assessing the quality of genomes that is very useful when working with metagenomes. It gives you several basic statistics of the genomes/bins, calculates the estimated completeness and contamination, and gives you a rough taxonomic ID.
 
 ![Screenshot_1](https://user-images.githubusercontent.com/61825783/119327301-1e4c8100-bc83-11eb-8f1b-c56d3dfe4b3e.png)
@@ -292,6 +321,9 @@ Yes, it is really useful and important because when running Prokka we need to kn
 
 ***
 # **6-Functional Annotation (Prokka)**
+
+[Prokka Code](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/6_prokka.sh)
+
 In this section of the project, I annotated the bins which met my selection criteria based on their contamination and completeness. Annotation was used to predict and identify genetic elements encoded in the genome. Prokka was used for this annotation.
 
 ![Resim21](https://user-images.githubusercontent.com/61825783/119327872-bd717880-bc83-11eb-9332-53735a57f1aa.png)
@@ -327,6 +359,9 @@ I would use another annotation and check if the results are similar. Also, we wo
 
 ***
 # **7-Phylogenetic Placement (PhyloPhlan)**
+
+[PhyloPhlan Code](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/8_phylophlan.sh)
+
 After the annotation step, I made a phylogenetic placement analysis to see the microbial diversity in the sample. PhyloPhlan was used to make this analysis.
 
 ![Resim25](https://user-images.githubusercontent.com/61825783/119331239-6f5e7400-bc87-11eb-8248-93a522ae1cf4.png)
@@ -348,6 +383,9 @@ It may cause so many problems since taxonomic information is very critical. For 
 ***
 
 # **8-Aligner/Mapping (BWA + Samtools)**
+
+[Mapping and Post-Mapping Analyses Code](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/7_bwa.sh)
+
 In this section, I mapped the transcriptome data against all bins produced before in this project. BWA was used for mapping and a couple of post-mapping analyses made using Samtools.
 
 ![Resim24](https://user-images.githubusercontent.com/61825783/119328923-efcfa580-bc84-11eb-81a2-872e397008b8.png)
@@ -387,6 +425,13 @@ VCF is a text file format that contains meta-information lines, a header line, a
 
 ***
 # **9-Analysis of activity of different bins (Htseq)**
+
+[HtSeq Code](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/9_htseq.sh)
+
+[Expression analysis (python)](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/10_htseq_expr_count.py)
+
+[Expression analysis (sh file for sbatch)](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/10_htseq_expr_count.sh)
+
 After mapping RNA reads to a reference, here I calculated how many reads map to different genomic features and the expression levels of particular genes.
 
 ![Screenshot_4](https://user-images.githubusercontent.com/61825783/119338273-16470e00-bc90-11eb-869b-49fc866e207b.png)
@@ -483,6 +528,9 @@ I continued with Bin_20. There are 3 organisms predicted by STRING, however, Phy
 
 ***
 # **11-Abundance of different organisms/bins (MetaPhlAn)**
+
+[MetaPhlAn Code](https://github.com/melihoten/UU-GenomAnaly21/blob/master/2_sh/11_metaphlan.sh)
+
 As the second extra analysis, and the last analysis of the project I looked for the abundance of the different organisms in the samples. For this purpose, I used MetaPhlAn. MetaPhlAn (Metagenomic Phylogenetic Analysis) is a computational tool for profiling the composition of microbial communities from metagenomic shotgun sequencing data. MetaPhlAn relies on unique clade-specific marker genes identified from ~17,000 reference genomes (~13,500 bacterial and archaeal, ~3,500 viral, and ~110 eukaryotic), allowing:
 
 * up to 25,000 reads-per-second (on one CPU) analysis speed (orders of magnitude faster compared to existing methods);
