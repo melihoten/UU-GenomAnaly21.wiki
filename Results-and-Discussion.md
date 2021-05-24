@@ -243,4 +243,11 @@ Joined assembly evaluation
 
 
 ***
+# **9-Analysis of activity of different bins (Htseq)**
 
+![Screenshot_4](https://user-images.githubusercontent.com/61825783/119338273-16470e00-bc90-11eb-869b-49fc866e207b.png)
+
+## **Manual Questions**
+* **What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**
+
+* **What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**
