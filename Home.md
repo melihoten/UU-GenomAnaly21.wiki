@@ -29,6 +29,13 @@ This repo and plan is made for paper 4: Metabolic Roles of Uncultivated Bacterio
 
 ***
 
+* **Extra analyses:**
+
+* Metabolic pathway reconstructions for chosen bins (STRING)
+* Abundance of different organisms/bins (MetaPhlAn)
+
+
+***
 
 * **Project Plan:**
 * Week 1 (05.04-09.04): Reads Preprocessing (trimming + quality check) + DNA assembly
