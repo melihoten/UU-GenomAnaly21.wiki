@@ -82,3 +82,34 @@
 * **How is the quality of your data after trimming?**
 
 * **What do the LEADING, TRAILING and SLIDINGWINDOW options do?**
+
+
+***
+
+***
+# **2-DNA assembly (Megahit)**
+## **Manual Questions**
+* **What information can you get from the plots and reports given by the assembler (if you get any)?**
+
+* **What intermediate steps generate informative output about the assembly?**
+
+* **How many contigs do you expect? How many do you obtain?**
+
+* **What is the difference between a ‘contig’ and a ‘unitig’?**
+
+* **What is the difference between a ‘contig’ and a ‘scaffold’?**
+
+* **What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?**
+
+* **Some assemblers can include a read-correction step before doing the assembly. What is this step doing?**
+
+* **How different do different assemblers perform for the same data?**
+
+* **Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
+
+***
+
+***
+# **3-DNA assembly evaluation (MetaQuast)**
+
+## **Manual Questions**
