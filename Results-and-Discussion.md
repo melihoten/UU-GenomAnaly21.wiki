@@ -475,6 +475,14 @@ As the second extra analysis, and the last analysis of the project I looked for 
 * up to 25,000 reads-per-second (on one CPU) analysis speed (orders of magnitude faster compared to existing methods);
 * unambiguous taxonomic assignments as the MetaPhlAn markers are clade-specific;
 * accurate estimation of organismal relative abundance (in terms of number of cells rather than fraction of reads);
-* species-level resolution for bacteria, archaea, eukaryotes and viruses;
+* species-level resolution for bacteria, archaea, eukaryotes, and viruses;
 * extensive validation of the profiling accuracy on several synthetic datasets and on thousands of real metagenomes.
 
+MetaPhlAn also gave me statistics about the general information about the data we used during the project. According to the results, our data composed of 70% of bacteria and 30% of archaea. While Cyanobacteria is the biggest phyla with a 50% existence; Proteobacteria (20%), Thaumarchaeota (15%), Candidatus Heimdallarchaeota phylum followed it. While I saw the names Cyanobacteria and Proteobacteria a couple of times during this project, I did not see Thaumarchaeota and Candidatus Heimdallarchaeota phylum at all. Especially, PhyloPhlan did not give any results about archaea. So, making this analysis helped me to examine the data from another angle, and to see the data in a broader view. 
+
+
+![Screenshot_6](https://user-images.githubusercontent.com/61825783/119401497-dc9bf480-bcdb-11eb-9948-4670b80fdbb2.png)
+
+![Screenshot_7](https://user-images.githubusercontent.com/61825783/119401511-e02f7b80-bcdb-11eb-8a54-0e7d0d2ed466.png)
+
+![Screenshot_8](https://user-images.githubusercontent.com/61825783/119401529-e4f42f80-bcdb-11eb-865a-86bc595eb74a.png)
