@@ -468,3 +468,13 @@ I continued with Bin_20. There are 3 organisms predicted by STRING, however, Phy
 
 ![Screenshot_5](https://user-images.githubusercontent.com/61825783/119396354-0867ac00-bcd5-11eb-8081-1689ccd8f0e4.png)
 
+***
+# **11-Abundance of different organisms/bins (MetaPhlAn)**
+As the second extra analysis, and the last analysis of the project I looked for the abundance of the different organisms in the samples. For this purpose, I used MetaPhlAn. MetaPhlAn (Metagenomic Phylogenetic Analysis) is a computational tool for profiling the composition of microbial communities from metagenomic shotgun sequencing data. MetaPhlAn relies on unique clade-specific marker genes identified from ~17,000 reference genomes (~13,500 bacterial and archaeal, ~3,500 viral, and ~110 eukaryotic), allowing:
+
+* up to 25,000 reads-per-second (on one CPU) analysis speed (orders of magnitude faster compared to existing methods);
+* unambiguous taxonomic assignments as the MetaPhlAn markers are clade-specific;
+* accurate estimation of organismal relative abundance (in terms of number of cells rather than fraction of reads);
+* species-level resolution for bacteria, archaea, eukaryotes and viruses;
+* extensive validation of the profiling accuracy on several synthetic datasets and on thousands of real metagenomes.
+
