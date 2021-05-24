@@ -407,6 +407,8 @@ In the metagenomics project, our initial aim is to check if an organism is found
 
 As the first extra analysis, I performed pathway reconstructions using STRING. I also tried to predict exact species names with STRING by combining the information gathered via Htseq about expressed proteins and the taxonomic information gathered via PhyloPhlan. This analysis helped me to have an opinion about the exact organism names of some bins and related pathways of them.
 
+I chose bins number 3, 6, 7, 13, and 20. The motivation to choose them was their Htseq result seemed better compared to others. Their proteins were annotated real proteins, their top-scored proteins were not hypothetical. Even if I had better-expressed bins like bin_16 and bin_17 or more complete bins like bin_11 and bin_23; their top-scored proteins were assigned as hypothetical proteins. So, it was hard to use STRING with these bins. 
+
 * ### BIN_3
 
 The predicted organism was **Pseudomonas knackmussii** because it was the only organism found in the database with which the protein queries matched.
