@@ -162,6 +162,7 @@ I would like to see alternative genetic codes like R/Y/S/W/K/M/B/D/H/V/N (IUPAC 
 
 ***
 # **3-DNA assembly evaluation (MetaQuast)**
+In this section of the analyses, I evaluated the 3 different assemblies. I got important statistics about my assemblies.
 
 SRR4342129 (1st DNA read)
 
@@ -193,12 +194,24 @@ Joined assembly evaluation
 
 ## **Manual Questions**
 * **What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)**
+N50 is the shortest contig length needed to cover 50% of the genome. Also, N90 is the shortest contig length needed to cover 90% of the genome. For example, consider 9 contigs with the lengths 2,3,4,5,6,7,8,9, and 10; their sum is 54, half of the sum is 27, and the size of the genome also happens to be 54. 50% of this assembly would be 10 + 9 + 8 = 27 (half the length of the sequence). Thus the N50=8, which is the size of the contig which, along with the larger contigs, contain half of the sequence of a particular genome. Given a set of contigs, each with its own length, the L50 count is defined as the smallest number of contigs whose length sum makes up half of the genome size. From the example above the L50=3. 
+
+These stats give us a broad view of how the assembly is and how much it is fragmented. Generally, an N50 score bigger than 1000bp tells us our assembly is good enough. If it is smaller than 1000bp, one can think like the assembly did not go well. The reads that are over 1,000 bp in length are long enough to contain an exon or two, or even an entire gene. But if it is shorter than 1000 bp, it is not desirable to fill up an assembly with an abundance of overly short sequences, even if they represent accurate, and unique, biological sequences from the genome of interest. So it has always been common to remove very short contigs from an assembly.
+In my opinion, a combination of the number of ORFs and N50 gives the best summary of the assembly.
 
 * **Why do you think your assembly is better/worse than the public one?**
+* The public assembly utilized all reads and produced 28,080 contigs >3 kbp totaling 217,715,956 bp. Of these, 303 contigs were over 50 kbp, 72 were over 100 kbp, and the largest contig was just under 495 kbp.
+* My last assembly utilized two reads and produced 9744 contigs >3kbp totaling 143,823,242 bp; and 3941 contigs >5kbp totaling 41,599,652 bp. Of these, 55 contigs were over 50kbp, and the largest contig was around 266.140bp. So basically, the public (paper’s) assembly looks better than mine. Because they had longer contigs and they used more data than I used.
+
+* **When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?**
+
+Metaquast uses a certain number of databases, so it is possible that the reference genomes that used during MetaQuast were not a good match for my genomes and my assembly. This sounds really acceptable with this study since we are trying to identify uncultivated bacteria from the sample, and they may not yet be available in public databases. So, I would not conclude my assembly is bad because of a few contigs map back to the reference genome.
 
 * **What information can you get from the plots and reports given by the assembler (if you get any)?**
+By the outputs of the assembly evaluation, I have insights about the reference genomes and how fragmented my assemblies are. The plots give information about the length and the numbers of the contigs. Also, GC content information is critical to evaluate the analyses.
 
 * **What intermediate steps generate informative output about the assembly?**
+Reference genomes and intermediate contigs that are produced during the assembly using different k-mer lengths can be informative about the assembly.
 
 
 ***
@@ -206,10 +219,19 @@ Joined assembly evaluation
 
 ***
 # **4-Binning (Metabat)**
+After DNA assembly, I produced contigs. These contigs should be classified into groups. These classifications were made by Metabat and I produced bins. Again, I perform 3 binning analyses based on my 3 different pathways (only the first DNA read, only the second DNA read, and their combination).
 ## **Manual Questions**
 * **Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?**
+MetaBAT calculates their probabilistic distances based on tetranucleotide frequency (TNF) and abundance (i.e., mean base coverage), then the two distances are integrated into one composite distance. 
+
+A tetra-nucleotide is a fragment of DNA sequence with 4 bases (e.g. AGTC or TTGG). By this technique, information of each genome sequence is now as counts of 256 tetra-nucleotides. When two genome sequences are similar, the more correlated these tetra-nucleotide patterns are. Therefore, the statistical measures of tetra-nucleotide frequency correlation between two genome sequences can be roughly used to determine the genome-relatedness of two genomes. Tetra-nucleotide correlation coefficient ranges from 0 to 1, and two identical genomes would produce 1.0.
+
+The coverage of a contig is the average number of reads per base from the sample in the contig. Although contigs originating from the same genome are expected to have similar sequence coverage, i.e., genome abundance, the coverage of contigs can vary significantly within a library due to biases originated from the current sequencing technology. 
+
+These two stats give insights into phylogenetic relations.
 
 * **Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.**
+I have 190,394 contigs in my metagenome assembly, and I have 12,007 contigs in my bins.
 
 * **Do the numbers add up? Is this expected? What does it mean?**
 
