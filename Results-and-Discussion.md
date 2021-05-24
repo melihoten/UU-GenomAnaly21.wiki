@@ -418,3 +418,13 @@ The predicted organism was **Pseudomonas knackmussii** because it was the only o
 ![3_2](https://user-images.githubusercontent.com/61825783/119386114-5fff1b00-bcc7-11eb-8d42-a198892beedb.png)
 
 ![3_3](https://user-images.githubusercontent.com/61825783/119386134-642b3880-bcc7-11eb-8861-10d7cc3d9942.png)
+
+* ### BIN_6
+
+There are 3 organisms predicted, but Stenotrophomonas maltophilia K279a was the only one who matches with PhyloPhlan results. However, no pathway has been found for this bin.
+
+![Screenshot_3](https://user-images.githubusercontent.com/61825783/119392669-57f7a900-bcd0-11eb-9d54-eef85c9c9e33.png)
+
+![Screenshot_1](https://user-images.githubusercontent.com/61825783/119392995-bae94000-bcd0-11eb-8479-13ba4fcd60f2.png)
+
+![Screenshot_2](https://user-images.githubusercontent.com/61825783/119393227-f6840a00-bcd0-11eb-9ad0-58665e34b136.png)
