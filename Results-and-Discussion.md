@@ -85,14 +85,16 @@ It is a text-based file that uses 4 lines per sequence. These 4 lines include th
 * !''*((((***+))%%%++)(%%%%).1***-+*''))**55CCF>>>>>>CCCCCCC65
 
 * **How is the quality of the data stored in the FASTQ files? How are paired reads identified?**
-The quality of the data is stored as ASCII characters where each character shows a different Q-score. The Quality Score (Q Score) of a base is an integer value representing the estimated probability of an error (the base being incorrect). The Q-score is ranging between 0-40 which 40 represents the max. quality. Generally, a Q-score lower than 20 is accepted as a bad read. Paired reads have the same filename and an indicator that shows the pair. For example, SRR4342129_1 and SRR4342129_2 are paired reads and the _2 indicates the reverse reads.
+The quality of the data is stored as ASCII characters where each character shows a different Q-score. The Quality Score (Q Score) of a base is an integer value representing the estimated probability of an error (the base being incorrect). The Q-score is ranging between 0-40 which 40 represents the max. quality. Generally, a Q-score lower than 20 is accepted as a bad read. Paired reads have the same filename and an indicator that shows the pair. For example, SRR4342129_1 and SRR4342129_2 are the paired reads and the _2 indicates the reverse reads.
 
 ![Resim1](https://user-images.githubusercontent.com/61825783/119341938-adae6000-bc94-11eb-9557-6d659949716c.png)
 
 
 * **How is the quality of your data?**
+All 4 DNA reads are very good since each sequence has Q-scores of more than 30. Untrimmed RNA reads had a really bad quality which almost all of them ended up in Q-scores about 2. After trimming, they also resulted in really good FastQC results with Q-scores of about 30. Some of them were lower than 30, but these had scores around 26 which still being accepted as a good read since they are not lower than 20. Overall, the data that I used in this project had a good quality.
 
 * **What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?**
+Generally, adapter sequences in the Illumina reads found at the end of the sequences cause a decrease in the quality. So, I removed them with trimming. Also, the accumulation of errors during the sequencing cycles causes a decrease in the quality. This is a fact that we can see from all reads that the sequence quality is lower towards the end of the reads. Any reason that causes us to have a bad quality of reads will cause problems during subsequent analyses. For example, due to the adaptors and this error accumulation, the end of reads may face aligning and mapping problems. So, we should be aware of them before starting the analyses and try to solve them.
 
 ## **Trimming**
 * **How many reads have been discarded after trimming?**
