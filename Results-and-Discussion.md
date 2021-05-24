@@ -1,1 +1,1 @@
-**Here, I will discuss my results and answer lab manual questions. **
+*** 1-Reads preprocessing (Trimmomatic and FastQC)**
