@@ -390,3 +390,13 @@ The numbers and the percentages of genes expressed are shown above. Their distri
 * **In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
 
 In the metagenomics project, our initial aim is to check if an organism is found or not. To make a differential expression analysis, we should make sequencing at different times and different conditions; we need to know more about our sample. By the way, we can compare how is the expression changes with the effects of certain times and conditions. Since we don't know about the expression thresholds of genes, normal expression levels, etc. it is hard to conclude differential expressions. Also, the majority of the read counts are low, so comparing them won't be statistically powerful enough. However, we can still comment about the most expressed genes by each bin and their percentages in the whole read.
+
+![Resim30](https://user-images.githubusercontent.com/61825783/119383124-43f97a80-bcc3-11eb-817b-ca949ff361d3.png)
+
+![Resim29](https://user-images.githubusercontent.com/61825783/119383141-478d0180-bcc3-11eb-90f9-cac489ec6024.png)
+
+![Resim26](https://user-images.githubusercontent.com/61825783/119383160-4bb91f00-bcc3-11eb-93dc-812bb16ea12c.png)
+
+![Resim28](https://user-images.githubusercontent.com/61825783/119383182-4f4ca600-bcc3-11eb-85bf-3e3e8446f479.png)
+
+![Resim27](https://user-images.githubusercontent.com/61825783/119383204-54a9f080-bcc3-11eb-98ae-8074703948b4.png)
