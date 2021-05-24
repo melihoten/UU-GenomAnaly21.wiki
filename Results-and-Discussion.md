@@ -93,11 +93,11 @@ The quality of the data is stored as ASCII characters where each character shows
 
 * **How is the quality of your data?**
 
-All 4 DNA reads are very good since each sequence has Q-scores of more than 30. Untrimmed RNA reads had a really bad quality which almost all of them ended up in Q-scores about 2. After trimming, they also resulted in really good FastQC results with Q-scores of about 30. Some of them were lower than 30, but these had scores around 26 which still being accepted as a good read since they are not lower than 20. Overall, the data that I used in this project had a good quality.
+All 4 DNA reads are very good since each sequence has Q-scores of more than 30. Untrimmed RNA reads had a really bad quality which almost all of them ended up in Q-scores about 2. After trimming, they also resulted in really good FastQC results with Q-scores of about 30. Some of them were lower than 30, but these had scores around 26 which are still being accepted as a good read since they are not lower than 20. Overall, the data that I used in this project had a good quality.
 
 * **What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?**
 
-Generally, adapter sequences in the Illumina reads found at the end of the sequences cause a decrease in the quality. So, I removed them with trimming. Also, the accumulation of errors during the sequencing cycles causes a decrease in the quality. This is a fact that we can see from all reads that the sequence quality is lower towards the end of the reads. Any reason that causes me to have a bad quality of reads will cause problems during subsequent analyses. For example, due to the adaptors and this error accumulation, the end of reads may face aligning and mapping problems. So, we should be aware of them before starting the analyses and try to solve them.
+Generally, adapter sequences in the Illumina read found at the end of the sequences cause a decrease in the quality. So, I removed them with trimming. Also, the accumulation of errors during the sequencing cycles causes a decrease in the quality. This is a fact that we can see from all reads that the sequence quality is lower towards the end of the reads. Any reason that causes me to have a bad quality of reads will cause problems during subsequent analyses. For example, due to the adaptors and this error accumulation, the end of reads may face aligning and mapping problems. So, we should be aware of them before starting the analyses and try to solve them.
 
 ## **Trimming**
 * **How many reads have been discarded after trimming?**
@@ -119,7 +119,7 @@ This will help me to get better results because we remove adapters and low-quali
 
 They became better, Q-scores vary between 26-40 which indicates the quality is good enough.
 
-* **What do the LEADING, TRAILING and SLIDINGWINDOW options do?**
+* **What do the LEADING, TRAILING, and SLIDINGWINDOW options do?**
 
 * LEADING: delete all bases at the beginning of a sequence which is N or below a quality threshold that the user defines
 * TRAILING: delete all bases at the end of a sequence which is N or below a quality threshold that the user defines
@@ -221,7 +221,7 @@ In my opinion, a combination of the number of ORFs and N50 gives the best summar
 
 * **When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?**
 
-Metaquast uses a certain number of databases, so it is possible that the reference genomes that used during MetaQuast were not a good match for my genomes and my assembly. This sounds really acceptable with this study since we are trying to identify uncultivated bacteria from the sample, and they may not yet be available in public databases. So, I would not conclude my assembly is bad because of a few contigs map back to the reference genome.
+Metaquast uses a certain number of databases, so it is possible that the reference genomes that were used during MetaQuast were not a good match for my genomes and my assembly. This sounds really acceptable with this study since we are trying to identify uncultivated bacteria from the sample, and they may not yet be available in public databases. So, I would not conclude my assembly is bad because a few contigs map back to the reference genome.
 
 * **What information can you get from the plots and reports given by the assembler (if you get any)?**
 
@@ -236,13 +236,13 @@ Reference genomes and intermediate contigs that are produced during the assembly
 
 ***
 # **4-Binning (Metabat)**
-After DNA assembly, I produced contigs. These contigs should be classified into groups. These classifications were made by Metabat and I produced bins. Again, I perform 3 binning analyses based on my 3 different pathways (only the first DNA read, only the second DNA read, and their combination).
+After DNA assembly, I produced contigs. These contigs should be classified. These classifications were made by Metabat and I produced bins. Again, I perform 3 binning analyses based on my 3 different pathways (only the first DNA read, only the second DNA read, and their combination).
 ## **Manual Questions**
 * **Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?**
 
 MetaBAT calculates their probabilistic distances based on tetranucleotide frequency (TNF) and abundance (i.e., mean base coverage), then the two distances are integrated into one composite distance. 
 
-A tetra-nucleotide is a fragment of DNA sequence with 4 bases (e.g. AGTC or TTGG). By this technique, information of each genome sequence is now as counts of 256 tetra-nucleotides. When two genome sequences are similar, the more correlated these tetra-nucleotide patterns are. Therefore, the statistical measures of tetra-nucleotide frequency correlation between two genome sequences can be roughly used to determine the genome-relatedness of two genomes. Tetra-nucleotide correlation coefficient ranges from 0 to 1, and two identical genomes would produce 1.0.
+A tetra-nucleotide is a fragment of DNA sequence with 4 bases (e.g. AGTC or TTGG). By this technique, information of each genome sequence is now as counts of 256 tetra-nucleotides. When two genome sequences are similar, the more correlated these tetra-nucleotide patterns are. Therefore, the statistical measures of tetra-nucleotide frequency correlation between two genome sequences can be roughly used to determine the genome-relatedness of two genomes. The tetra-nucleotide correlation coefficient ranges from 0 to 1, and two identical genomes would produce 1.0.
 
 The coverage of a contig is the average number of reads per base from the sample in the contig. Although contigs originating from the same genome are expected to have similar sequence coverage, i.e., genome abundance, the coverage of contigs can vary significantly within a library due to biases originated from the current sequencing technology. 
 
@@ -322,7 +322,7 @@ I would use another annotation and check if the results are similar. Also, we wo
 
 ***
 # **7-Phylogenetic Placement (PhyloPhlan)**
-After annotation step, I made a phylogenetic placement analysis to see the microbial diversity in the sample. PhyloPhlan was used to make this analysis.
+After the annotation step, I made a phylogenetic placement analysis to see the microbial diversity in the sample. PhyloPhlan was used to make this analysis.
 
 ![Resim25](https://user-images.githubusercontent.com/61825783/119331239-6f5e7400-bc87-11eb-8248-93a522ae1cf4.png)
 
@@ -378,10 +378,17 @@ VCF is a text file format that contains meta-information lines, a header line, a
 
 ***
 # **9-Analysis of activity of different bins (Htseq)**
+After mapping RNA reads to a reference, here I calculated how many reads map to different genomic features and the expression levels of particular genes.
 
 ![Screenshot_4](https://user-images.githubusercontent.com/61825783/119338273-16470e00-bc90-11eb-869b-49fc866e207b.png)
 
 ## **Manual Questions**
 * **What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**
 
-* **What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**
+The numbers and the percentages of genes expressed are shown above. Their distributions vary between 0% and 48%. If we check the reads individually, in the first read only 19.68% of the genes expressed, and in the second read only 19.50% of the genes expressed. So, most of the genes are not expressed. The distribution of expression varies between reads because they are from different environments, and environmental factors can cause the difference in expression. To evaluate how a gene is expressed, I should know the normal expression levels of this gene. Normally, there is a threshold to decide if a gene is expressed or not.
+
+* **In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
+
+In the metagenomics project, our initial aim is to check if an organism is found or not. To make a differential expression analysis, we should make sequencing on different time and differential conditions. We need to know more about our sample in differential expression analysis. Hence, we can compare different times and conditions. Since we don't know about the thresholds of genes, normal expression levels, etc. it is hard to conclude differential expressions. Also, the majority of the read counts are low, so comparing them won't be statistically powerful enough. However, we can still comment about the most expressed genes by each bin and their percentages in the whole read.
+
+
