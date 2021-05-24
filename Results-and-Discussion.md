@@ -206,7 +206,19 @@ Joined assembly evaluation
 
 
 ***
-# **7-Aligner/Mapping (BWA + Samtools)**
+# **7-Phylogenetic Placement (PhyloPhlan)**
+
+![Resim25](https://user-images.githubusercontent.com/61825783/119331239-6f5e7400-bc87-11eb-8248-93a522ae1cf4.png)
+
+## **Manual Questions**
+* **How precise are the taxonomic ID’s you got?**
+> * **How could you improve them?**
+
+> * **What are the implications of erroneous IDs to the analyses?**
+
+***
+
+# **8-Aligner/Mapping (BWA + Samtools)**
 
 ![Resim24](https://user-images.githubusercontent.com/61825783/119328923-efcfa580-bc84-11eb-81a2-872e397008b8.png)
 
@@ -231,3 +243,4 @@ Joined assembly evaluation
 
 
 ***
+
